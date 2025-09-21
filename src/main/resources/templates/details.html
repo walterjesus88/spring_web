@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Details</title>
+  </head>
+  <body>
+    <!-- aquí sí Thymeleaf reemplaza el texto -->
+    <h1 th:text="${title}">Texto por defecto</h1>
+
+    <ul>
+      <li th:text="${name}">Nombre por defecto</li>
+      <li th:text="${lastname}">Apellido por defecto</li>
+    </ul>
+  </body>
+</html>

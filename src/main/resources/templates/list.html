@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Details</title>
+  </head>
+  <body>
+    <!-- aquí sí Thymeleaf reemplaza el texto -->
+    <h1 th:text="${title}">Texto por defecto</h1>
+    <div th:if="${users.size()==0}" th:text="${'nada'}">Nombre por defecto</div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>hola</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr th:each="user: ${users}">
+          <td th:text="${user.name}"></td>
+          <td th:text="${user.lastname}"></td>
+          <td th:if="${user.email}" th:text="${user.email}"></td>
+          <td th:if="${user.email == null}" th:text="${'no tiene mail'}"></td>
+        </tr>
+      </tbody>
+    </table>
+  </body>
+</html>

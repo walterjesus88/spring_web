@@ -12,6 +12,25 @@
     <ul>
       <li th:text="${user.name}">Nombre por defecto</li>
       <li th:text="${user.lastname}">Apellido por defecto</li>
+      <li th:if="${user.email}" th:text="${user.email}">email</li>
+      <li th:if="${not (user.email != null)}" th:text="${'no tiene email'}">email</li>
     </ul>
+
+    <table>
+      <thead>
+      <tr>
+        <th>$HEADER$</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr th:each="user: ${users}">
+        <td th:text="${user.name}"></td>
+        <td th:text="${user.lastname}"></td>
+        <td th:if="${user.email}" th:text="${user.email}"></td>
+        <td th:if="${user.email == null}"   th:text="${'no tiene mail'}"></td>
+      </tr>
+      </tbody>
+    </table>
+
   </body>
 </html>
